@@ -5,32 +5,52 @@ import { motion } from "framer-motion";
 import spes from "../assets/spes.png";
 import SocialIcons from "../components/socialIcons"; // Importu buraya aldım
 
-function Navigation(){
-      return (
-      <ul className='nav-ul flex flex-col sm:flex-row items-center sm:items-center gap-4 sm:gap-10'> 
-            <li className='nav-li'>
-                  <a className="nav-link font-bold text-[#3F0808]" href="#home">Hakkımızda</a>
-            </li>   
-            <li className='nav-li'>
-                  <a className="nav-link font-bold text-[#3F0808]" href="#about">
-Koçlarımız</a>
-            </li>
-            <li className='nav-li'>
-                  <a className="nav-link font-bold text-[#3F0808]" href="#portfolio">Baslayalim</a>
-            </li>
-            {/* Masaüstünde yan yana ikonlar */}
-            
-            {/* Giriş Yap Butonu - En Sonda */}
-            <li className='nav-li'>
-                  <button className="group relative px-6 py-2 rounded-full border border-[#3F0808] overflow-hidden transition-all duration-300">
-                        <span className="relative z-10 text-xs font-bold text-[#3F0808] group-hover:text-white transition-colors duration-300 uppercase">
-                              Giriş Yap
-                        </span>
-                        <div className="absolute inset-0 bg-[#3F0808] translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
-                  </button>
-            </li>
-      </ul>
-      );
+function Navigation() {
+  return (
+    <ul className="nav-ul flex flex-col sm:flex-row items-center w-full gap-4 sm:gap-0">
+      
+      {/* 1. GRUP: ORTADA DURAN LİNKLER */}
+      {/* sm:mx-auto sayesinde bu grup masaüstünde tam ortaya yerleşir */}
+      <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-10 sm:mx-auto">
+        <li className="nav-li">
+          <a className="nav-link text-base font-bold text-[#3F0808]" href="#koçluk">
+            Koçluk
+          </a>
+        </li>
+        <li className="nav-li">
+          <a className="nav-link text-base font-bold text-[#3F0808]" href="#koçluk">
+            YKS 2026
+          </a>
+        </li>
+        <li className="nav-li">
+          <a className="nav-link text-base font-bold text-[#3F0808]" href="#koçluk">
+            LGS 2026
+          </a>
+        </li>
+      </div>
+
+      {/* 2. GRUP: SAĞDA DURAN BUTONLAR */}
+      {/* gap-3 ile aralarındaki boşluğu azalttık */}
+      <div className="flex flex-col sm:flex-row items-center gap-3">
+        <li className="nav-li">
+          <button className="group relative px-6 py-2 rounded-full border border-[#3F0808] overflow-hidden transition-all duration-300">
+            <span className="relative z-10 text-xs font-bold text-[#3F0808] group-hover:text-white transition-colors duration-300 uppercase">
+              Giriş Yap
+            </span>
+            <div className="absolute inset-0 bg-[#3F0808] translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
+          </button>
+        </li>
+        <li className="nav-li">
+          <button className="group relative px-6 py-2 rounded-full border border-[#3F0808] overflow-hidden transition-all duration-300">
+            <span className="relative z-10 text-xs font-bold text-[#3F0808] group-hover:text-white transition-colors duration-300 uppercase">
+              Satın Al
+            </span>
+            <div className="absolute inset-0 bg-[#3F0808] translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
+          </button>
+        </li>
+      </div>
+    </ul>
+  );
 }
 
 const Navbar = () => {
@@ -52,7 +72,7 @@ const Navbar = () => {
                         ? <CloseIcon className='w-6 h-6'/>
                         : <MenuIcon className='w-6 h-6'/>}
                   </button>  
-                  <nav className="hidden sm:flex items-center">
+                  <nav className="hidden sm:flex items-center flex-1">
                         <Navigation />
                   </nav>
             </div> 
@@ -60,20 +80,18 @@ const Navbar = () => {
       
       {isOpen && (
       <motion.div
-            className="block overflow-hidden text-center sm:hidden bg-white"
-            initial={{ opacity: 0, x: -10 }}
-            animate={{ opacity: 1, x: 0 }}
-            style={{ maxHeight: "100vh" }}
-            transition={{ duration: 1 }}
-          >
-            <nav className='pb-5 flex flex-col items-center gap-4'>
-                  <Navigation />
-                  {/* Mobilde ikonları Navigation altına ayrıca ekliyoruz */}
-                  <div className="sm:hidden">
-                    <SocialIcons />
-                  </div>
-            </nav>
-      </motion.div>
+          className="fixed inset-0 h-screen w-full bg-white sm:hidden flex flex-col items-center justify-center"
+          initial={{ opacity: 0, y: -50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3 }}
+        >
+          <nav className='flex flex-col items-center gap-8 w-full'>
+            <Navigation />
+            <div className="mt-4">
+              <SocialIcons />
+            </div>
+          </nav>
+        </motion.div>
       )}
     </div>
   );

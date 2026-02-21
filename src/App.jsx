@@ -4,7 +4,7 @@ import Hero from './sections/Hero'
 import About from './sections/About';
 import Portfolio from './sections/Portfolio';
 import socialIcons from './components/socialIcons';
-
+import Countdown from './components/Countdown';
 const App = () => {
   return (
     <>
@@ -15,8 +15,10 @@ const App = () => {
 
       <Navbar />
       <Hero />
-      <About />
       <Portfolio />
+      <Countdown />
+      <About />
+      
       {/* projects */}
       {/* eperience */}
       {/* testimonial */}
